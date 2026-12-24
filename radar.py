@@ -6,7 +6,7 @@ import requests
 from google import genai
 
 CISA_KEV_URL = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
-SMTP_HOST = "smtp.office365.com"
+SMTP_HOST = "smtp.gmail.com"
 SMTP_PORT = 587
 
 
@@ -41,13 +41,13 @@ Datos:
 {json.dumps(items, ensure_ascii=False)}
 """
     resp = client.models.generate_content(
-        model="gemini-3.5-flash",
+        model="gemini-3.5-flash-lite",
         contents=prompt,
     )
     return resp.text or "Sin novedades en el lote consultado."
 
 
-def enviar_correo_o365(asunto: str, cuerpo: str) -> None:
+def enviar_correo_gmail(asunto: str, cuerpo: str) -> None:
     remitente = os.environ["SMTP_USER"]
     destino = os.environ.get("EMAIL_TO") or remitente
     clave = os.environ["SMTP_PASS"]
@@ -69,7 +69,7 @@ def enviar_correo_o365(asunto: str, cuerpo: str) -> None:
 def main() -> None:
     items = obtener_cisa_kev(limite=25)
     resumen = generar_resumen_gemini(items)
-    enviar_correo_o365("[Radar CVE] Resumen de vulnerabilidades", resumen)
+    enviar_correo_gmail("[Radar CVE] Resumen de vulnerabilidades", resumen)
 
 
 if __name__ == "__main__":
