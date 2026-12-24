@@ -1,0 +1,20 @@
+import os
+import smtplib
+from email.message import EmailMessage
+
+def enviar_correo(asunto: str, cuerpo_texto: str) -> None:
+    remitente = os.environ["SMTP_USER"]
+    destino = os.environ.get("EMAIL_TO") or remitente
+
+    msg = EmailMessage()
+    msg["From"] = remitente
+    msg["To"] = destino
+    msg["Subject"] = asunto
+    msg.set_content(cuerpo_texto)
+
+    with smtplib.SMTP("smtp.office365.com", 587, timeout=30) as smtp:
+        smtp.ehlo()
+        smtp.starttls()
+        smtp.ehlo()
+        smtp.login(remitente, os.environ["SMTP_PASS"])
+        smtp.send_message(msg)
