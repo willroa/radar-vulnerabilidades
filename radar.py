@@ -41,7 +41,7 @@ Datos:
 {json.dumps(items, ensure_ascii=False)}
 """
     resp = client.models.generate_content(
-        model="gemini-2.5-flash",
+        model="gemini-3.5-flash",
         contents=prompt,
     )
     return resp.text or "Sin novedades en el lote consultado."
